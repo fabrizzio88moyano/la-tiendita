@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generar Íconos - La Tiendita</title>
+  <style>
+    body { font-family: system-ui, sans-serif; text-align: center; padding: 24px; background: #f1f5f9; }
+    button { display: block; width: 100%; max-width: 320px; margin: 12px auto; padding: 14px; font-size: 16px; font-weight: bold; color: #fff; background: #4f46e5; border: none; border-radius: 12px; cursor: pointer; }
+    canvas { border-radius: 28px; box-shadow: 0 10px 25px rgba(0,0,0,0.15); margin: 16px auto; display: block; }
+  </style>
+</head>
+<body>
+  <h2>Íconos de La Tiendita</h2>
+  <canvas id="preview" width="192" height="192"></canvas>
+  <button onclick="dl(192)">⬇️ 1. Descargar icon-192.png</button>
+  <button onclick="dl(512)">⬇️ 2. Descargar icon-512.png</button>
+  <script>
+    function drawIcon(canvas, s) {
+      const ctx = canvas.getContext("2d");
+      const g = ctx.createLinearGradient(0, 0, s, s);
+      g.addColorStop(0, "#4f46e5");
+      g.addColorStop(1, "#7c3aed");
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, s, s);
+
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = s * 0.055;
+      ctx.beginPath();
+      ctx.arc(s * 0.5, s * 0.36, s * 0.13, Math.PI, 0);
+      ctx.stroke();
+
+      const x = s * 0.26, y = s * 0.36, w = s * 0.48, h = s * 0.42, r = s * 0.06;
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, r);
+      ctx.fill();
+
+      ctx.fillStyle = "#4f46e5";
+      ctx.font = `900 ${Math.round(s * 0.21)}px system-ui, sans-serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("LT", s * 0.5, s * 0.59);
+    }
+    drawIcon(document.getElementById("preview"), 192);
+    function dl(size) {
+      const c = document.createElement("canvas");
+      c.width = size; c.height = size;
+      drawIcon(c, size);
+      const a = document.createElement("a");
+      a.download = `icon-${size}.png`;
+      a.href = c.toDataURL("image/png");
+      a.click();
+    }
+  </script>
+</body>
+</html>
